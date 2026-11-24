@@ -1,6 +1,16 @@
-# Lokal kontroll – skap-noe.html
+# Kontroll – skap-noe.html
 
-Kontrollert 24. november 2026. Ingen publisering eller ekte innsending utført.
+## Aktivering 24. november 2026
+
+Etter brukerens publiseringsgodkjenning ble siden publisert. Brukeren ba deretter om å aktivere skjemaet med espen@vestreaker.frivilligsentral.no som mottaker.
+Skap-noe er nå registrert i produksjon (versjon 1) med navn, epost og ide, 90 dagers oppbevaring og begge nettstedets HTTPS-origins. Frontend er aktivert og forhåndsvisningsmeldingen fjernet.
+
+Ny isolert test i skjematjenesten besto med PGlite og reell PostgreSQL: feltregler, mottaker, lagring, retensjon, idempotens og fanget e-post med Reply-To. Offentlig HTTPS-kontroll bekreftet serverkonfigurasjon og CORS, og tomme felt ga 422 uten lagring. Nettlesertest av aktiv frontend bekreftet suksess og nettverksfeil med isolerte svar. Ingen syntetiske henvendelser ble sendt til Espen.
+Se C:/codex/skjematjeneste/docs/SKAP-NOE.md og tests/skap-noe.test.js.
+
+## Historisk kontroll før første publisering
+
+Kontrollert 24. november 2026 før godkjenning. Punktene nedenfor dokumenterer den opprinnelige, inaktive forhåndsvisningen.
 
 ## Gjennomført
 - Nettleservisning ved 1440 × 1000, 390 × 844 og 320 × 800. Ingen horisontal overflyt på mobil; mobilmeny åpner og lukker.
@@ -11,7 +21,7 @@ Kontrollert 24. november 2026. Ingen publisering eller ekte innsending utført.
 - Isolerte nettlesertester med eksisterende skjema-client.js: HTTP 503, nettbrudd og ufullstendig 200-svar gir feil og beholder feltene. Gyldig 201 med ok=true, status=registered og submissionId gir bekreftelse og nullstiller feltene.
 - JavaScript-syntaks og git diff --check kontrollert.
 
-## Før ekte innsending og publisering
+## Opprinnelige aktiveringspunkter (nå utført)
 Skjemaet er bevisst inaktivt med data-ready="false". Lokal config/forms.json i C:/codex/skjematjeneste har ingen skap-noe-konfigurasjon. Produksjonsregistrering er ikke verifisert.
 
 1. Avklar mottaker for idéhenvendelser.
