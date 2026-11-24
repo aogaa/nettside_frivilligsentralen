@@ -24,5 +24,9 @@
     </div>
   `;
 
+  if (document.body.hasAttribute('data-hide-rental-link')) {
+    footer.querySelector('a[href="/utleie/"]').closest('p').remove();
+  }
+
   document.body.appendChild(footer);
 })();
