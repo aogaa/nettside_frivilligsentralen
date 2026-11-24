@@ -7,6 +7,7 @@
 .idea-skip { position: fixed; top: -100px; left: 1rem; background: white; padding: 1rem; z-index: 2000; }
 .idea-skip:focus { top: 1rem; }
 .idea-intro { background: var(--color-section-bg); border-bottom: 1px solid #d6dfeb; }
+.idea-hero-image { width: 100%; height: auto; display: block; }
 .idea-intro-inner { padding-block: 4rem; }
 .idea-intro p:not(.idea-kicker) { max-width: 790px; }
 .idea-lead { font-size: 1.25rem; }
