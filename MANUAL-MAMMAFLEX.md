@@ -1,4 +1,4 @@
-# Mammaflex – integrasjon til gjennomgang
+# Mammaflex – publisering og videre drift
 
 Ny side: `mammaflex/index.html`, vedtatt offentlig adresse `https://frivilligsentralen.org/mammaflex`. Kataloghosting omdirigerer normalt til avsluttende skråstrek. Siden er ikke godkjent publisert. Arbeidet ligger på `mammaflex/production`; **ikke merge eller push til main uten særskilt publiseringsgodkjenning**. GitHub Pages er kontrollert til main/rot.
 
@@ -14,6 +14,6 @@ Forsiden lenker til Mammaflex. `faste-aktiviteter.html` erstatter gammel Foreldr
 
 Testet lokalt ved 320/390/768/1024/1440 px, med bilder/font, meny, FAQ, tastatur, canonical og direkte kataloginnlasting. Ingen observert overflyt, JS-feil eller manglende Mammaflex-ressurser. Forside, aktivitetsoversikt, om oss og Gutta & små returnerer 200 lokalt. `python tests/check_guttaogsma.py` består. Andre sider er bevart via målrettet diff; dette er ikke full testing av hver eksisterende funksjon.
 
-Oppdragsgiver har bekreftet Anitas portrettsamtykke og valgt eksisterende Vestre Aker-logo. KI-bilder, treningsinnhold og endelig materiell venter på godkjenning; se godkjenningsregisteret i det private prosjektet. Bare nødvendig bearbeidet portrett og kampanjeressurser overføres hit. Ingen interne produksjonsdokumenter eller originalportrett er lagt i nettsidemappen.
+Oppdragsgiver har bekreftet Anitas portrettsamtykke og valgt eksisterende Vestre Aker-logo. Oppdragsgivers publiseringsinstruks gjelder foreliggende nettside. Godkjenningshistorikk og avgrensning mot øvrig kampanjemateriell finnes i det private prosjektet. Bare nødvendig bearbeidet portrett og kampanjeressurser overføres hit. Ingen interne produksjonsdokumenter eller originalportrett er lagt i nettsidemappen.
 
 Etter godkjent publisering: følg riktig Pages-kjøring, kontroller levende URL og omdirigering, alle assets, Open Graph og QR-destinasjon. Oppdater oppstartsteksten etter lansering; ikke la oppstartsdato bli stående som en ny kommende begivenhet. Fremtidige nettstedendringer skal testes, committes og pushes i begge repositories etter reglene i AGENTS.md.
