@@ -1,0 +1,25 @@
+{
+  "source_repository": "https://github.com/aogaa/mammaflex",
+  "content_sha256": "cdc344d5130a70bbbe44b38110ce8c23858eba2e60bc7438f0069a1fff9230f8",
+  "templates_sha256": "15ccb6ee7a4f7adcf587e8a193619815e021e137f33777e61bb248f3deacff7d",
+  "files": {
+    ".gitattributes": "8fe3dc21367b7329a627a0908bdd9385cc9f1dd685b9de6c881e9981a696f82e",
+    "index.html": "5378a7ade18182f5f512a7d1c279c56f8945e950d6779e575ce22fc6f172fe62",
+    "styles.css": "2972b18da8f88d28b17e596b802f10d15528335196b0e93c72db8b6b55a13960",
+    "assets/anita-portrait.webp": "0f936c5db485e3b6b4102e639258a3fc49b87d650bf39e04e1c93c701ed8fa6d",
+    "assets/avsender.png": "b893da1c077a2e36beb42f705de6dc610d9742c9d3667595bf8d6dd28f3c4be8",
+    "assets/Bold.woff2": "90f3ceb609c4016fc3426f098e2451310f4373644690471ad85c6131daf38a15",
+    "assets/coffee-640.webp": "baeac26b8dc591a92b3108924fb183b0ebfb853fac9a8be9ea462765dc11f5a6",
+    "assets/food-640.webp": "adff3bf8ea0ac0a39941dd964370ca97b87c1bf235e445deb11f0d42a8036a01",
+    "assets/hero-1200.webp": "babd5ca0ec80fdb023ce9df0976d31faf5bd4d37c391da9cd4f55aef25b61220",
+    "assets/hero-1920.webp": "59948cac25ea50e8e1b71aa697ae2310915999d34240119079b6c18aecaefadf",
+    "assets/hero-640.webp": "a703f02b5eca34959994ef41c7dda76bb05cdf6f161d5ca5684cc808397e87ce",
+    "assets/Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "assets/movement-640.webp": "94c286ef3e81792a32dc5a6892742699586e81b0934e9e34e3b826119f194a0f",
+    "assets/og-mammaflex.jpg": "f8ea947791b89f6b806d25a5dc4ed8fd8fefaf9c48c351da6c87fe0dba0150b5",
+    "assets/Sans.woff2": "d4812d24a4fba246bb9557d1ff1573a41d654fc167390832ea91ee474435b677",
+    "assets/Serif.woff2": "4e679908ad5e34a62e3aef899723d3411769e2fbc26da5b3a87f768b7cb38c43",
+    "assets/social-640.webp": "98fc8d34fd4a47b9b49f061f158eba9fc061bf75d4808d907e190a2e424c66b6",
+    "assets/SourceSerif4-OFL.txt": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9"
+  }
+}
