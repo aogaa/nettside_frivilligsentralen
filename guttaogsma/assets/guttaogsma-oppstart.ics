@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vestre Aker Frivilligsentral//Gutta og sma//NB
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:guttaogsma-20270106@frivilligsentralen.org
+DTSTAMP:20261130T120000Z
+DTSTART:20270106T090000Z
+DTEND:20270106T110000Z
+SUMMARY:Gutta & små – første onsdag
+LOCATION:Møteplass Vinderen\, Slemdalsveien 72\, Oslo
+DESCRIPTION:Pappaperm i godt selskap. Drop-in\, ingen påmelding.\n Kr 95 i
+ nkludert servering. Kontakt Anita: 23 22 05 80.
+URL:https://frivilligsentralen.org/guttaogsma/
+END:VEVENT
+END:VCALENDAR

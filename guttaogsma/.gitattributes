@@ -1,0 +1,8 @@
+assets/*.ics binary
+assets/*.ttf binary
+assets/*.webp binary
+assets/*.png binary
+assets/*.jpg binary
+*.html text eol=lf
+*.css text eol=lf
+assets/OFL.txt text eol=lf -whitespace
