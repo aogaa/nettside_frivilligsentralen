@@ -1,4 +1,6 @@
-﻿Viktig: Se MANUAL-OVERLEVERING.md for full drifts- og overtakelsesguide (programmer, GitHub-publisering, rutiner og feilsøking).
+﻿Gutta & små er publisert under guttaogsma/. Les AGENTS.md og MANUAL-GUTTA-OG-SMA.md før arbeid. Hent alltid siste GitHub-versjon og behold eksisterende sider ved nye leveranser.
+
+Viktig: Se MANUAL-OVERLEVERING.md for full drifts- og overtakelsesguide (programmer, GitHub-publisering, rutiner og feilsøking).
 
 README: Nettside for Vestre Aker Frivilligsentral
 Dette prosjektet er en moderne gjenoppbygging av nettsiden til Vestre Aker Frivilligsentral. Målet er å skape en side som er visuelt slående, enkel å navigere, og som har rom for interaktive elementer (spill).
