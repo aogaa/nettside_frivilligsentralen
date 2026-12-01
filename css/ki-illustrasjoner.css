@@ -1,5 +1,5 @@
 .ki-page { color: var(--bf-body); }
-.ki-page a { color: var(--color-primary); }
+.ki-page main a { color: var(--color-primary); }
 .ki-reading { width: min(100% - 2rem, 740px); margin-inline: auto; }
 .ki-intro { padding-block: clamp(2rem, 6vw, 5rem) 2rem; }
 .ki-intro nav { font-size: .9rem; margin-bottom: 2.5rem; }
