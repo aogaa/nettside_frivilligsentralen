@@ -1,10 +1,10 @@
 {
   "source_repository": "https://github.com/aogaa/mammaflex",
   "content_sha256": "fb330140966598cf371cbd0138391644fc81ac8245db802e589a1c0da732e699",
-  "templates_sha256": "6467c1a244932979522422c406aae9f60436a020a758015ea6901a41b3254ae2",
+  "templates_sha256": "5cac4c2f60f6fd2a3ba96ba2d8085325240e4176da7585a4d3cc564e051ed97a",
   "files": {
     ".gitattributes": "8fe3dc21367b7329a627a0908bdd9385cc9f1dd685b9de6c881e9981a696f82e",
-    "index.html": "174b8e5fb0328de25d65f63aaba2be8ad0643f3316d2ab2a1483162ca2232fcb",
+    "index.html": "2acf81ff0d1f117915b8353dc317d0738e121ba7b3ee47028dbcf7f7dbb920a8",
     "styles.css": "bba9815de0d6539e7ad6246957abc516b4ca20b51461604253f28f091a9344cf",
     "assets/anita-portrait.webp": "0f936c5db485e3b6b4102e639258a3fc49b87d650bf39e04e1c93c701ed8fa6d",
     "assets/avsender.png": "b893da1c077a2e36beb42f705de6dc610d9742c9d3667595bf8d6dd28f3c4be8",
