@@ -24,7 +24,7 @@
     var defaultButtonText = submitButton ? submitButton.textContent : "Send";
     var submitting = false;
 
-    var formId = location.pathname.split("/").filter(Boolean)[0];
+    var formId = form.dataset.formId || location.pathname.split("/").filter(Boolean)[0];
 
     var rules = buildRules(form);
     wireLiveValidation(form, rules);
@@ -103,7 +103,7 @@
   /* ---------- Regler bygget fra DOM ---------- */
 
   function buildRules(form) {
-    var elements = form.querySelectorAll("[required], [data-bf-required-group]");
+    var elements = form.querySelectorAll('[required], [data-bf-required-group], input[type="url"]');
     var rules = [];
     Array.prototype.forEach.call(elements, function (el) {
       if (!el.id) return;
@@ -115,6 +115,17 @@
   function buildRule(form, el) {
     var label = el.dataset.bfLabel || labelTextFor(form, el) || "Feltet";
     var custom = el.dataset.bfError;
+
+    if (el.type === "url") {
+      return {
+        id: el.id, el: el, label: label,
+        test: function () {
+          return (!el.required && !el.value.trim()) ||
+            (el.validity.valid && /^https?:\/\//i.test(el.value.trim()));
+        },
+        message: custom || "Skriv inn en fullstendig lenke som begynner med https:// eller http://.",
+      };
+    }
 
     if (el.dataset.bfRequiredGroup) {
       var groupName = el.dataset.bfRequiredGroup;

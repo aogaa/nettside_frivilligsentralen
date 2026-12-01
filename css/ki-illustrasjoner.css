@@ -1,0 +1,27 @@
+.ki-page { color: var(--bf-body); }
+.ki-page a { color: var(--color-primary); }
+.ki-reading { width: min(100% - 2rem, 740px); margin-inline: auto; }
+.ki-intro { padding-block: clamp(2rem, 6vw, 5rem) 2rem; }
+.ki-intro nav { font-size: .9rem; margin-bottom: 2.5rem; }
+.ki-kicker { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .8rem; }
+.ki-page main h1, .ki-page main h2 { color: var(--color-primary); line-height: 1.2; text-wrap: balance; }
+.ki-page main h1 { font-size: clamp(2.25rem, 5.5vw, 3.8rem); margin: .75rem 0 1.5rem; letter-spacing: -.035em; }
+.ki-page main h2 { font-size: clamp(1.65rem, 3.5vw, 2.2rem); margin: 2.7rem 0 1.2rem; }
+.ki-page p, .ki-page li { overflow-wrap: anywhere; }
+.ki-lead { font-size: clamp(1.15rem, 2.5vw, 1.4rem); line-height: 1.6; }
+.ki-hero { margin: 0; }
+.ki-hero img { width: 100%; height: auto; border-radius: .75rem; }
+.ki-article-text { padding-block: 1.8rem 3.5rem; font-size: 1.125rem; line-height: 1.85; }
+.ki-article-text p, .ki-recruit p { margin: 0 0 1.25rem; }
+.ki-recruit { padding-block: 2rem 2.5rem; background: var(--bf-pale); font-size: 1.125rem; line-height: 1.85; border-top: 1px solid var(--bf-border); }
+.ki-recruit h2 { margin-top: 1rem; }
+.ki-team { margin: 2rem 0; }
+.ki-team img { width: 100%; height: auto; border-radius: .75rem; }
+.ki-recruit ul { padding-left: 1.4rem; margin-block: 1.5rem; }
+.ki-recruit li { margin-bottom: .45rem; }
+.ki-contact { padding-block: 1rem 5rem; }
+.ki-contact .bf-form-card { margin-top: 2rem; box-shadow: 0 8px 36px rgba(10,32,78,.1); border: 1px solid var(--bf-border); }
+.ki-skip { position: absolute; top: -100px; left: 1rem; padding: 1rem; background: white; z-index: 2000; }
+.ki-skip:focus { top: 1rem; }
+.ki-page [id] { scroll-margin-top: 1.5rem; }
+@media (max-width: 480px) { .ki-contact .bf-form-card { padding: 1.1rem; } .ki-intro nav { margin-bottom: 1.75rem; } }
