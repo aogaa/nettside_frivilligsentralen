@@ -6,6 +6,7 @@ const pagePath=new URL(pageBase).pathname.replace(/\/$/,'');
 const params=new URLSearchParams(location.search);
 const hostMode=params.has('host'),cohostMode=!hostMode&&params.has('cohost');
 document.body.classList.toggle('host-view',hostMode);
+if(cohostMode){document.querySelector('.brand').classList.add('cohost-brand');document.querySelector('.brand').innerHTML='<img src="./logo.svg" alt="Vestre Aker Frivilligsentral" width="140" height="96"><span>✦ JULEQUIZ</span>';}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stored=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}};
 let creds=null,player=null,eventCode='',eventRound='initial',state=null,signature='',busy=false,polling=false,sequence=0,celebrated=false,hostAllowed=false,noticeTimer;
@@ -22,7 +23,7 @@ async function api(path,body){
 }
 function entrance(){
  const display=hostMode||cohostMode;
- app.innerHTML=`<section class="hero"><div><p class="eyebrow">JULEBORD · QUIZ · GOD STEMNING</p>${holidayScene}<h1>Hvem kan mest<br><em>rundt julebordet?</em></h1><p class="muted">Én julefest. Ti spørsmål. Finn frem konkurranseinstinktet og bli med!</p><div class="divider"></div><p class="footnote">Spill individuelt · 1 poeng per riktig svar<br>Verten styrer når vi starter og går videre.</p></div><div class="card light"><p class="eyebrow">VELKOMMEN TIL JULEFESTEN</p><h2>${display?(hostMode?'Kveldens quizvert':'Julefestens fellesskjerm'):'Hva heter du?'}</h2>${display?`<p class="muted">Kobler til julefesten …</p><button type="button" data-retry>Koble til igjen</button>`:`<p class="muted">Skriv navnet ditt, trykk Start og finn frem noe godt i glasset.</p><form id="join"><div><label for="name">Navnet ditt</label><input id="name" name="name" maxlength="30" autocomplete="nickname" required placeholder="Fornavn og eventuelt etternavn"></div><button type="submit" ${eventCode?'':'disabled'}>Start</button></form>`}</div></section>`;
+ app.innerHTML=`<section class="hero"><div><p class="eyebrow">JULEBORD · QUIZ · GOD STEMNING</p>${holidayScene}<h1>Hvem kan mest<br><em>rundt julebordet?</em></h1><p class="muted">Én julefest. Ti spørsmål. Finn frem konkurranseinstinktet og bli med!</p></div><div class="card light"><p class="eyebrow">VELKOMMEN TIL JULEFESTEN</p><h2>${display?(hostMode?'Kveldens quizvert':'Julefestens fellesskjerm'):'Hva heter du?'}</h2>${display?`<p class="muted">Kobler til julefesten …</p><button type="button" data-retry>Koble til igjen</button>`:`<p class="muted">Skriv navnet ditt, trykk Start og finn frem noe godt i glasset.</p><form id="join"><div><label for="name">Navnet ditt</label><input id="name" name="name" maxlength="30" autocomplete="nickname" required placeholder="Fornavn og eventuelt etternavn"></div><button type="submit" ${eventCode?'':'disabled'}>Start</button></form>`}</div></section>`;
 }
 function scores(items,max,title){
  return `<section class="leaderboard"><h2>${esc(title)}</h2><div class="scores">${items.map(p=>`<div class="score ${p.rank===1?'winner':''}"><span class="rank">${p.rank===1?'♛':p.rank+'.'}</span><strong>${esc(p.name)}</strong><span>${p.score} / ${max} poeng</span></div>`).join('')}</div></section>`;
