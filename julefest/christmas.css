@@ -22,5 +22,3 @@ input,select{border-color:#bba67f;background:#fffcf5;color:#47202b}.pill{color:#
 @media(prefers-reduced-motion:reduce){.festive-lights i{animation:none}}
 
 .toast-glasses{font-size:5rem;margin:0 0 24px;filter:drop-shadow(0 0 24px #eabd6944)}.toast-wait{max-width:900px}.toast-wait h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.12}.toast-wait h1 em{font-weight:400;color:#f4cd87}
-
-.host-dialog{width:min(92vw,520px);max-height:90vh;overflow:auto;padding:30px}.host-dialog::backdrop{background:#17070ddc;backdrop-filter:blur(4px)}.host-dialog form{gap:16px}.host-dialog input{color-scheme:light}.password-hint{font-size:.9rem;line-height:1.5;color:#755658;margin:10px 0 0}.host-access{font-size:.85rem;padding:10px 14px}.topline{flex-wrap:wrap}.host-dialog .dialog-cancel{background:transparent;box-shadow:none;color:#72404a;border:1px solid #bba67f}.host-dialog #password-error:empty{display:none}.host-dialog #password-error{color:#9a2438;margin:0;font-size:1rem}
