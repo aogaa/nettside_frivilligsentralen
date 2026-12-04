@@ -18,8 +18,33 @@ async function api(path,body){
  const value=await response.json();if(!response.ok)throw Error(value.error);return value;
 }
 function entrance(){
- app.innerHTML=`<section class="hero"><div><p class="eyebrow">JULEBORD · QUIZ · GOD STEMNING</p>${holidayScene}<h1>Hvem kan mest<br><em>rundt julebordet?</em></h1><p class="muted">Én julefest. Ti spørsmål. Finn frem konkurranseinstinktet og bli med!</p><div class="divider"></div><p class="footnote">Spill individuelt · 1 poeng per riktig svar<br>Verten styrer når vi starter og går videre.</p></div><div class="card light"><p class="eyebrow">VELKOMMEN TIL JULEFESTEN</p><h2>${hostMode?'Kveldens quizvert':'Hva heter du?'}</h2>${hostMode?`<p class="muted">Bruk vertsskjermen du allerede har åpen i nettleseren som klargjorde julequizen. Den beholder tilgangen til den felles runden.</p><button type="button" data-retry>Prøv å koble til igjen</button>`:`<p class="muted">Skriv navnet ditt, trykk Start og finn frem noe godt i glasset.</p><form id="join"><div><label for="name">Navnet ditt</label><input id="name" name="name" maxlength="30" autocomplete="nickname" required placeholder="Fornavn og eventuelt etternavn"></div><button type="submit" ${eventCode?'':'disabled'}>Start</button></form>`}</div></section>${hostMode?'<p class="footnote">Vertsskjermen starter quizen for alle deltakerne samtidig.</p>':''}`;
+ app.innerHTML=`<section class="hero"><div><p class="eyebrow">JULEBORD · QUIZ · GOD STEMNING</p>${holidayScene}<h1>Hvem kan mest<br><em>rundt julebordet?</em></h1><p class="muted">Én julefest. Ti spørsmål. Finn frem konkurranseinstinktet og bli med!</p><div class="divider"></div><p class="footnote">Spill individuelt · 1 poeng per riktig svar<br>Verten styrer når vi starter og går videre.</p></div><div class="card light"><p class="eyebrow">VELKOMMEN TIL JULEFESTEN</p><h2>${hostMode?'Kveldens quizvert':'Hva heter du?'}</h2>${hostMode?`<p class="muted">Logg inn for å styre julequizen fra denne enheten.</p><form id="host-login"><div><label for="host-login-password">Vertspassord</label><input id="host-login-password" name="password" type="password" maxlength="128" autocomplete="current-password" required></div><button type="submit">Logg inn som vert</button></form><p class="password-hint">Første gang? Velg «Sett vertspassord» på vertsskjermen som allerede er åpen.</p>`:`<p class="muted">Skriv navnet ditt, trykk Start og finn frem noe godt i glasset.</p><form id="join"><div><label for="name">Navnet ditt</label><input id="name" name="name" maxlength="30" autocomplete="nickname" required placeholder="Fornavn og eventuelt etternavn"></div><button type="submit" ${eventCode?'':'disabled'}>Start</button></form>`}</div></section>${hostMode?'<p class="footnote">Vertsskjermen starter quizen for alle deltakerne samtidig.</p>':''}`;
 }
+const passwordDialog=hostMode?document.createElement('dialog'):null;
+if(passwordDialog){
+ passwordDialog.className='host-dialog card light';
+ passwordDialog.setAttribute('aria-labelledby','host-password-title');
+ passwordDialog.innerHTML=`<h2 id="host-password-title">Velg vertspassord</h2><p class="muted">Bruk passordet på vertsskjermen fra andre PC-er og nettlesere. Det åpner den samme julequizen.</p><form id="host-password"><div><label for="new-host-password">Nytt vertspassord</label><input id="new-host-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><p class="password-hint">Minst 10 tegn. Del det bare med dem som skal styre quizen.</p></div><div><label for="confirm-host-password">Gjenta vertspassordet</label><input id="confirm-host-password" name="confirmation" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div><p id="password-error" role="alert"></p><button type="submit">Lagre vertspassord</button><button class="dialog-cancel" type="button" data-close-password>Avbryt</button></form>`;
+ document.body.append(passwordDialog);
+ passwordDialog.addEventListener('close',()=>{passwordDialog.querySelector('form').reset();passwordDialog.querySelector('#password-error').textContent='';});
+}
+function openHostPassword(){if(hostAllowed&&passwordDialog)passwordDialog.showModal();}
+document.addEventListener('submit',async event=>{
+ if(!['host-login','host-password'].includes(event.target.id))return;
+ event.preventDefault();if(busy)return;
+ const form=event.target,button=form.querySelector('button[type="submit"]'),values=new FormData(form);
+ busy=true;sequence++;button.disabled=true;
+ try{
+  if(form.id==='host-login'){
+   const result=await api('login',{password:values.get('password')});
+   form.reset();creds=result;localStorage.setItem('julequiz-host',JSON.stringify(creds));notice('');await connect();
+  }else{
+   await api('host-password',{password:values.get('password'),confirmation:values.get('confirmation')});
+   passwordDialog.close();notice('Vertspassordet er lagret. Du kan nå logge inn på vertsskjermen fra en annen enhet.');
+  }
+ }catch(error){if(form.id==='host-password')document.querySelector('#password-error').textContent=error.message;else notice(error.message,true);}
+ finally{busy=false;if(button.isConnected)button.disabled=false;}
+});
 async function refresh(force=false){
  if(!eventCode||(hostMode&&!hostAllowed)||(!hostMode&&!player))return;
  const ticket=++sequence;
@@ -35,7 +60,7 @@ async function refresh(force=false){
 function render(){
  const s=state,me=s.me;
  if(!hostMode&&!me){player=null;entrance();notice('Skriv navnet ditt for å bli med.');return;}
- const top=`<div class="topline"><span class="eyebrow">${hostMode?'VERTSSKJERM · DU STYRER QUIZEN':esc(me.name)}</span><span class="pill">${s.phase==='lobby'?'Julefesten':s.phase==='results'?'Kveldens resultater':'Spørsmål '+(s.index+1)+' av '+s.total}</span></div>`;
+ const top=`<div class="topline"><span class="eyebrow">${hostMode?'VERTSSKJERM · DU STYRER QUIZEN':esc(me.name)}</span><span class="pill">${s.phase==='lobby'?'Julefesten':s.phase==='results'?'Kveldens resultater':'Spørsmål '+(s.index+1)+' av '+s.total}</span>${hostMode?'<button type="button" class="secondary host-access" data-host-access>Sett vertspassord</button>':''}</div>`;
  if(s.phase==='lobby'){
   app.innerHTML=top+(hostMode?`<section class="lobby"><div class="card light qr"><h2>Skann og bli med</h2><img alt="QR-kode til julequizen" src="${esc(apiBase)}/qr?base=${encodeURIComponent(pageBase)}"><p class="joinurl">${esc(pageBase)}/</p><p class="muted">Gjestene skriver navnet sitt og trykker Start. Alle venter til du starter quizen.</p><a class="button" target="_blank" rel="noopener" href="${esc(pageBase)}/">Åpne deltakerskjermen</a></div><div class="card"><span class="count">${s.players.length}</span><h2>${s.players.length===1?'gjest er klar':'gjester er klare'}</h2><p class="muted">Når alle har funnet frem, starter du første spørsmål for hele julebordet.</p><div class="players">${s.players.map(p=>`<span class="player">${esc(p.name)}</span>`).join('')||'<p class="muted">Venter på den første gjesten …</p>'}</div><button type="button" data-action="start" ${s.players.length?'':'disabled'}>Start quizen for alle</button><p class="footnote">Deltakernes skjermer går automatisk til første spørsmål.</p></div></section>`:`<section class="center toast-wait"><div class="toast-glasses" aria-hidden="true">🥂</div><p class="eyebrow">DU ER MED, ${esc(me.name)}!</p><h1>Skål med naboen<br><em>mens vi venter<br>på å starte</em></h1><p class="muted">Du trenger ikke gjøre noe mer. Første spørsmål dukker opp automatisk når verten starter.</p><div class="waiting">Vi starter snart</div></section>`);
   return;
@@ -61,6 +86,8 @@ document.addEventListener('submit',async event=>{
 });
 document.addEventListener('click',async event=>{
  const button=event.target.closest('button');if(!button||button.type==='submit'||button.disabled||busy)return;
+ if(button.hasAttribute('data-host-access')){openHostPassword();return;}
+ if(button.hasAttribute('data-close-password')){passwordDialog?.close();return;}
  if(button.hasAttribute('data-retry')){await connect();return;}
  busy=true;sequence++;button.disabled=true;
  try{
@@ -82,7 +109,7 @@ async function connect(){
   if(hostMode){state=await api('host');hostAllowed=true;signature=JSON.stringify(state);render();}
   else if(player)await refresh(true);
   else entrance();
- }catch(error){entrance();notice(error.message,true);}
+ }catch(error){hostAllowed=false;entrance();notice(error.message,true);}
 }
 entrance();
 connect();
