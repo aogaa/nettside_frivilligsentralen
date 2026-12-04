@@ -59,10 +59,10 @@ function render(){
   app.innerHTML=top+`<section class="center"><h1>Hvem visste mest!</h1>${hostMode?'<button type="button" data-action="results">Vis finalen</button>':'<div class="waiting">Verten avslører finalen snart</div>'}</section>`;return;
  }
  if(s.phase==='results'){
-  if(hostMode)app.innerHTML=top+`<section class="center"><p class="eyebrow">ALLE SPØRSMÅL ER FERDIGE</p><h1>Quizen er ferdig!</h1><p class="muted">Co-host-skjermen viser dem som svarte riktig på alt.</p></section>`;
+  if(hostMode)app.innerHTML=top+`<section class="center"><p class="eyebrow">ALLE SPØRSMÅL ER FERDIGE</p><h1>Quizen er ferdig!</h1><p class="muted">Co-host-skjermen feirer den eller de med flest riktige svar.</p></section>`;
   else if(cohostMode){
-   const perfect=s.perfect||[];
-   app.innerHTML=top+`<section class="center perfect-finale"><p class="eyebrow">JULEBORDETS QUIZMESTERE</p><h1>${perfect.length?'Alt riktig!':'Takk for kampen!'}</h1><p class="muted">${perfect.length?'Disse svarte riktig på alle '+s.total+' spørsmålene:':'Ingen svarte riktig på alle spørsmålene denne gangen.'}</p><div class="scores">${perfect.map(p=>`<div class="score winner"><span class="rank">♛</span><strong>${esc(p.name)}</strong><span>${s.total} / ${s.total} poeng</span></div>`).join('')}</div><p class="muted">God jul, og takk for at dere ble med!</p></section>`;
+   const winners=s.winners||(s.results||[]).filter(p=>p.rank===1);
+   app.innerHTML=top+`<section class="center perfect-finale"><p class="eyebrow">JULEBORDETS QUIZMESTERE</p><h1>${winners.length===1?'Kveldens vinner!':winners.length>1?'Kveldens vinnere!':'Takk for kampen!'}</h1><p class="muted">${winners.length===1?'Flest riktige svar – gratulerer med seieren!':winners.length>1?'Delt førsteplass – gratulerer til alle vinnerne!':'Ingen deltakere i denne runden.'}</p><div class="scores">${winners.map(p=>`<div class="score winner"><span class="rank">♛</span><strong>${esc(p.name)}</strong><span>${p.score} / ${s.total} poeng</span></div>`).join('')}</div><p class="muted">God jul, og takk for at dere ble med!</p></section>`;
   }else app.innerHTML=top+`<section class="center"><p class="eyebrow">TAKK FOR KAMPEN</p><h1>Kveldens<br>quizmestere!</h1>${scores(s.results,s.total,'Resultatlisten')}<p class="muted">God jul!</p></section>`;
   if(!hostMode&&!celebrated){celebrated=true;fireworks();}return;
  }
