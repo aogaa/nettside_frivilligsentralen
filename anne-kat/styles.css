@@ -23,10 +23,7 @@
 .ticket-dates strong, .ticket-dates span { display: block; }
 .ticket-dates span { font-size: .94rem; }
 .ticket-booking h3 { margin-bottom: .4rem; font-size: 1.1rem; }
-.ticket-button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding: .8rem 1rem; margin-top: 1.4rem; border-radius: 5px; background: #154d50; color: white; text-decoration: none; font-weight: 700; }
-.ticket-button:hover { background: #0a383b; }
 .ticket-email { display: block; margin-top: .9rem; color: #154d50; text-underline-offset: .2em; overflow-wrap: anywhere; }
-.ticket-booking .ticket-note { font-size: .8rem; margin-bottom: 0; }
 @media (max-width: 700px) {
   .ticket-intro { padding-top: 2.4rem; }
   .ticket-lead { font-size: 1rem; }
