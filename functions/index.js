@@ -110,6 +110,7 @@ exports.newsletterSignup = onRequest(
       } catch (error) {
         logger.error("Newsletter signup proxy error", {
           message: error.message,
+          code: error.cause?.code ?? error.code,
         });
         res.status(502).json({error: "Signup failed"});
       }
