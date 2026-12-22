@@ -39,8 +39,7 @@ Nettleser (leksehjelp-telling/)
 - Nettleseren snakker **aldri** direkte med databasen. All databasetilgang går gjennom
   Cloud Function-en (som kjører med admin-rettigheter). Firestore-reglene er derfor
   helt låst.
-- E-post går via **FormSubmit** (samme tjeneste som beredskaps- og nyhetsbrevskjema
-  bruker), ikke via funksjonen.
+- I dette oppsettet gikk e-post for leksehjelp via **FormSubmit**. Se [driftsmanualen for nyhetsbrevet](MANUAL-NYHETSBREV.md) for dagens påmeldingsflyt.
 
 ---
 

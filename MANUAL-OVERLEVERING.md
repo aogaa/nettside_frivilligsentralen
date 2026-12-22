@@ -8,11 +8,7 @@ Dette er i hovedsak en **statisk nettside**:
 - Ingen byggverktøy (ingen `npm build`, ingen framework)
 - Selve sidene er ren HTML/CSS/JS
 
-**Unntak:** noen enkeltfunksjoner bruker en liten backend via **Firebase**
-(Cloud Functions + Firestore-database):
-- **Nyhetsbrev-påmelding** (funksjonen `newsletterSignup`)
-- **Leksehjelp-telling** (skjult side – lagrer antall deltakere)
-  → se egen manual: `MANUAL-LEKSEHJELP.md`
+**Nyhetsbrevpåmelding** går via Firebase-funksjonen `newsletterSignup`, n8n og MailerLite. Se [driftsmanualen for nyhetsbrevet](MANUAL-NYHETSBREV.md).
 
 Nettsiden består av vanlige:
 - HTML-filer (`*.html`)
@@ -307,21 +303,10 @@ Det er hele løypa for de statiske sidene.
 
 ---
 
-## 15. Firebase-baserte funksjoner (nyhetsbrev + leksehjelp)
+## 15. Drift av nyhetsbrevpåmeldingen i Firebase
 
-Noen funksjoner bruker en liten backend via **Firebase** (prosjekt
-`frivilligsentralen-org`, Blaze-plan):
-- **Nyhetsbrev** (`newsletterSignup` i `functions/index.js`) – videresender påmelding.
-- **Leksehjelp-telling** (`leksehjelp`-funksjonen + Firestore) – skjult side som lagrer
-  antall deltakere.
+`newsletterSignup` i `functions/index.js` videresender påmeldinger fra Firebase-prosjektet `frivilligsentralen-org` til n8n. Funksjonen publiseres med Firebase CLI. GitHub Pages publiserer påmeldingssiden og JavaScript-filen.
 
-Disse endres/deployes **ikke** via GitHub Pages, men med **Firebase CLI**
-(`firebase deploy`). Full forklaring, oppsett-logg og oppskrifter for endringer:
+[Driftsmanualen for nyhetsbrevet](MANUAL-NYHETSBREV.md) har loggsøk, testkommandoer og hendelsesnotatet fra 21. desember 2026. Ved overlevering trenger den som skal drifte påmeldingen tilgang til Firebase-prosjektet, n8n-arbeidsflyten og MailerLite.
 
-➡ **`MANUAL-LEKSEHJELP.md`**
-
-Ved personbytte bør også dette gis videre:
-- Tilgang til Firebase-prosjektet `frivilligsentralen-org` (Google-konto)
-- At funksjonene kjøres av compute-tjenestekontoen (trenger IAM-rollen
-  `Cloud Datastore User` for Firestore)
-- FormSubmit-mottakere (nyhetsbrev/beredskap og leksehjelp bruker ulike adresser)
+Det tidligere Firebase-oppsettet for tellinger er beskrevet i [leksehjelpmanualen](MANUAL-LEKSEHJELP.md).
